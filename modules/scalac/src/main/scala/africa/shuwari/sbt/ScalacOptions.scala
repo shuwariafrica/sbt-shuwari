@@ -37,6 +37,14 @@ object ScalacOptions extends ScalacOptionsDefinition:
   /** Limit the maximum number of inline calls allowed in Scala 3. */
   val maxInlines: ScalacOption = maxInlines(64)
 
+  /** The Java release every JVM project other than an sbt plugin compiles for - its class-file version and the JDK API
+    * its code may call. It is the organisation's floor: the lowest LTS release with the JDK APIs its projects use.
+    */
+  val javaRelease: Int = 25
+
+  /** The Java release an sbt plugin compiles for: sbt's own floor, since sbt loads the plugin into its JVM. */
+  val sbtJavaRelease: Int = 17
+
   override val default: ListSet[ScalacOption] = this.default ++ fatalWarningOptions ++ ListSet(
     explain,
     explainTypes,
@@ -48,28 +56,16 @@ object ScalacOptions extends ScalacOptionsDefinition:
     languageStrictEquality
   )
 
-  /** Returns the effective compiler options based on the Scala version and build mode.
-    *
-    * @param scalaVersion
-    *   The Scala version.
-    * @param mode
-    *   The build mode.
-    * @param basePackages
-    *   Base packages for optimizer.
-    * @return
-    *   A set of compiler options.
-    */
   private[sbt] inline def effectiveOptions(scalaVersion: String,
                                            mode: BuildModePlugin.Mode,
-                                           basePackages: Set[String]): ListSet[ScalacOption] =
-    supportedOptionsFor(
-      scalaVersion,
-      mode match
-        case Development => default
-        case _           =>
-          if basePackages.nonEmpty then default ++ optimizerOptions(basePackages.toSeq*) + optimizerWarnings
-          else default
-    )
+                                           basePackages: Set[String],
+                                           javaTarget: Option[Int]): ListSet[ScalacOption] =
+    val modeOptions = mode match
+      case Development => default
+      case _           =>
+        if basePackages.nonEmpty then default ++ optimizerOptions(basePackages.toSeq*) + optimizerWarnings
+        else default
+    supportedOptionsFor(scalaVersion, modeOptions ++ javaTarget.map(release => javaOutputVersion(release.toString)))
 
   private inline def supportedOptionsFor(
     version: String,
