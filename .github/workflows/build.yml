@@ -18,13 +18,10 @@ env:
 
 jobs:
   test:
-    name: Execute Tests (Java ${{ matrix.java }})
+    name: Execute Tests (Java 25)
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        java: [ 21 ]
     runs-on: ubuntu-24.04
+    container: docker.io/shuwariafrica/ubuntu26-jdk:25@sha256:eb711587e6b085781fa5e605292c5cb569cc09bf0288cf09b03f575c3d1144f2
 
     steps:
       - name: Checkout Source Code
@@ -32,14 +29,9 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Java
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
-        with:
-          distribution: "temurin"
-          java-version: ${{ matrix.java }}
-
-      - name: Set up sbt
-        uses: sbt/setup-sbt@67d461eba2c4753196c230e02da850757ba4775e # v1.5.14
+      # Root in the container does not own the runner's checkout.
+      - name: Trust the Checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Set up Coursier cache
         uses: coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465 # v9.0.1
@@ -56,6 +48,7 @@ jobs:
     needs: [ test ]
     if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
+    container: docker.io/shuwariafrica/ubuntu26-jdk:25@sha256:eb711587e6b085781fa5e605292c5cb569cc09bf0288cf09b03f575c3d1144f2
 
     steps:
       - name: Checkout Source Code
@@ -63,14 +56,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Java
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
-        with:
-          distribution: "temurin"
-          java-version: 21
-
-      - name: Set up sbt
-        uses: sbt/setup-sbt@67d461eba2c4753196c230e02da850757ba4775e # v1.5.14
+      - name: Trust the Checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Set up Coursier cache
         uses: coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465 # v9.0.1
@@ -96,6 +83,7 @@ jobs:
     needs: [ publish ]
     if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
+    container: docker.io/shuwariafrica/ubuntu26-jdk:25@sha256:eb711587e6b085781fa5e605292c5cb569cc09bf0288cf09b03f575c3d1144f2
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -103,14 +91,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Setup Java
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
-        with:
-          distribution: "temurin"
-          java-version: 21
-
-      - name: Set up sbt
-        uses: sbt/setup-sbt@67d461eba2c4753196c230e02da850757ba4775e # v1.5.14
+      - name: Trust the Checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Set up Coursier cache
         uses: coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465 # v9.0.1
