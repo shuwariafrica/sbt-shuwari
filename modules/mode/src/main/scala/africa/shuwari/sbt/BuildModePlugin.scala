@@ -8,7 +8,7 @@ object BuildModePlugin extends AutoPlugin:
 
   sealed trait Mode extends Product with Serializable:
     def ===(mode: Mode): Boolean = this == mode // scalafix:ok
-    override def toString: String = this.getClass.getSimpleName.dropWhile(_ == '$').toLowerCase // scalafix:ok
+    override def toString: String = productPrefix.toLowerCase
   object Mode:
     case object Development extends Mode
     case object Integration extends Mode
@@ -47,7 +47,10 @@ object BuildModePlugin extends AutoPlugin:
   private def buildModeResolver: Def.Initialize[Mode] = Def.setting {
     val ci: Boolean = BuildModePlugin.ci.value
     val environmentSetting: String = "BUILD_MODE"
-    val modes = Set(Mode.Development, Mode.Integration, Mode.Release).map(m => m.toString -> m).toMap
-    val buildMode = sys.env.get(environmentSetting).flatMap(modes.get).getOrElse(Mode.Development)
+    val modes = List(Mode.Development, Mode.Integration, Mode.Release)
+    val buildMode = sys.env
+      .get(environmentSetting)
+      .flatMap(value => modes.find(_.toString.equalsIgnoreCase(value)))
+      .getOrElse(Mode.Development)
     if ci && buildMode == Mode.Development then Mode.Integration else buildMode // scalafix:ok
   }
