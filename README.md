@@ -8,12 +8,12 @@ Nothing to see here. Internal sbt plugin collection for Shuwari Africa projects.
 
 | Artifact             | Coordinates                                                  |
 |----------------------|--------------------------------------------------------------|
-| `sbt-shuwari`        | `"africa.shuwari.sbt" % "sbt-shuwari" % "0.16.0"`         |
-| `sbt-shuwari-core`   | `"africa.shuwari.sbt" % "sbt-shuwari-core" % "0.16.0"`    |
-| `sbt-shuwari-mode`   | `"africa.shuwari.sbt" % "sbt-shuwari-mode" % "0.16.0"`    |
-| `sbt-shuwari-header` | `"africa.shuwari.sbt" % "sbt-shuwari-header" % "0.16.0"`  |
-| `sbt-shuwari-scalac` | `"africa.shuwari.sbt" % "sbt-shuwari-scalac" % "0.16.0"`  |
-| `sbt-shuwari-js`     | `"africa.shuwari.sbt" % "sbt-shuwari-js" % "0.16.0"`      |
+| `sbt-shuwari`        | `"africa.shuwari.sbt" % "sbt-shuwari" % "0.17.0"`         |
+| `sbt-shuwari-core`   | `"africa.shuwari.sbt" % "sbt-shuwari-core" % "0.17.0"`    |
+| `sbt-shuwari-mode`   | `"africa.shuwari.sbt" % "sbt-shuwari-mode" % "0.17.0"`    |
+| `sbt-shuwari-header` | `"africa.shuwari.sbt" % "sbt-shuwari-header" % "0.17.0"`  |
+| `sbt-shuwari-scalac` | `"africa.shuwari.sbt" % "sbt-shuwari-scalac" % "0.17.0"`  |
+| `sbt-shuwari-js`     | `"africa.shuwari.sbt" % "sbt-shuwari-js" % "0.17.0"`      |
 
 `sbt-shuwari` bundles `sbt-shuwari-core`, `sbt-shuwari-header`, and `sbt-shuwari-scalac`. `sbt-shuwari-js` is
 separate: it brings in sbt-scalajs and configures the Scala.js linker for each build mode.
