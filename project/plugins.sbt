@@ -1,4 +1,4 @@
-addSbtPlugin("com.github.sbt" % "sbt-git" % "3.0.0")
+addSbtPlugin("africa.shuwari" % "sbt-version" % "0.11.0")
 addSbtPlugin("com.github.sbt" % "sbt-pgp" % "2.4.0")
 addSbtPlugin("org.scalameta" % "sbt-mdoc" % "2.9.2")
 addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.6.2")

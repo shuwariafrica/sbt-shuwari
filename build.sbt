@@ -82,7 +82,6 @@ val `sbt-shuwari-build-root` =
   project
     .in(file("."))
     .enablePlugins(SbtPlugin)
-    .enablePlugins(GitVersioning)
     .settings(publish / skip := true)
     .aggregate(
       `sbt-shuwari-mode`,
@@ -119,7 +118,7 @@ def publishSettings = pluginTargetSettings ++: pgpSettings ++: List(
     ),
   publishTo := {
     val centralSnapshots = "https://central.sonatype.com/repository/maven-snapshots/"
-    if (version.value.toLowerCase.contains("snapshot")) Some("central-snapshots".at(centralSnapshots))
+    if (isSnapshot.value) Some("central-snapshots".at(centralSnapshots))
     else localStaging.value
   },
   developers := List(
