@@ -46,7 +46,7 @@ jobs:
     name: Publish Release
     timeout-minutes: 90
     needs: [ test ]
-    if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-24.04
     container: docker.io/shuwariafrica/ubuntu26-jdk:25@sha256:eb711587e6b085781fa5e605292c5cb569cc09bf0288cf09b03f575c3d1144f2
 
@@ -71,7 +71,16 @@ jobs:
           trust_level: 5
 
       - name: Publish Projects
+        if: startsWith(github.ref, 'refs/tags/v')
         run: sbt "publishSigned; sonaUpload; sonaRelease"
+        env:
+          SONATYPE_USERNAME: ${{ secrets.OSS_PUBLISH_USER }}
+          SONATYPE_PASSWORD: ${{ secrets.OSS_PUBLISH_USER_PASSPHRASE }}
+          SIGNING_KEY_ID: ${{ secrets.OSS_PUBLISH_USER_SIGNING_KEY_ID }}
+
+      - name: Publish Snapshots
+        if: github.ref == 'refs/heads/main'
+        run: sbt publishSigned
         env:
           SONATYPE_USERNAME: ${{ secrets.OSS_PUBLISH_USER }}
           SONATYPE_PASSWORD: ${{ secrets.OSS_PUBLISH_USER_PASSPHRASE }}
